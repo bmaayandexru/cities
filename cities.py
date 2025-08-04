@@ -10,7 +10,13 @@ def get_coordinates(city, key):
         if results:
             lat = round(results[0]['geometry']['lat'],2)
             lon = round(results[0]['geometry']['lng'],2)
-            return  f"Широта {lat}, Долгота {lon}"
+            country = results[0]['components']['country']
+            if 'stage' in results[0]['components']:
+                region = results[0]['components']['state']
+                return  f"Широта {lat}, Долгота {lon},\n Страна: {country}, Регион: {region}"
+            else:
+                return f"Широта {lat}, Долгота {lon},\n Страна: {country}"
+
         else:
             return "Город не найден"
     except Exception as e:
@@ -30,7 +36,7 @@ print()
 
 root = Tk()
 root.title("Координаты городов")
-root.geometry("200x100+400+400")
+root.geometry("400x100+400+400")
 
 entry = Entry()
 entry.pack()
